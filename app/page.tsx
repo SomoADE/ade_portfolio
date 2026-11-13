@@ -1,9 +1,14 @@
-import React from 'react'
+import Home from "@/app/components/Home/Home";
+import React from "react";
 
 const Homepage = () => {
-  return (
-    <div>Homepage</div>
-  )
-}
+  return <Home />;
+};
 
-export default Homepage
+export default Homepage;
+
+
+// localhost:3000
+// localhost:3000/about
+// localhost:3000/about/team
+// localhost:3000/about/team/Adewale
