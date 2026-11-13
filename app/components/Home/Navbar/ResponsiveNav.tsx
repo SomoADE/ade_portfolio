@@ -1,15 +1,30 @@
-import React from "react";
+"use client";
+import React, { useEffect, useState } from "react";
 import MobileNav from "./MobileNav";
 import Nav from "./Nav";
 
 const ResponsiveNav = () => {
-  const NavComponent = Nav as unknown as React.ComponentType;
+    const [isMounted, setIsMounted] = useState(false);
 
-  return <div>
-    <NavComponent />
-    <MobileNav />
-  </div>;
-  
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            setIsMounted(true);
+        }, 0);
+
+        return () => clearTimeout(timeoutId);
+    }, []);
+
+    // Prevent server/client hydration mismatch by returning null until mounted on the client
+    if (!isMounted) {
+        return null;
+    }
+
+    return (
+        <div>
+            <Nav />
+            <MobileNav />
+        </div>
+    );
 };
 
 export default ResponsiveNav;
