@@ -1,28 +1,20 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import MobileNav from "./MobileNav";
 import Nav from "./Nav";
 
 const ResponsiveNav = () => {
-    const [isMounted, setIsMounted] = useState(false);
 
-    useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            setIsMounted(true);
-        }, 0);
+    const [showNav, setShowNav] = useState(false);
 
-        return () => clearTimeout(timeoutId);
-    }, []);
+    const openNavHandler = () => setShowNav(true);
+    const closeNavHandler = () => setShowNav(false);
 
-    // Prevent server/client hydration mismatch by returning null until mounted on the client
-    if (!isMounted) {
-        return null;
-    }
 
     return (
         <div>
-            <Nav />
-            <MobileNav />
+            <Nav openNav={openNavHandler} />
+            <MobileNav showNav={showNav} closeNav={closeNavHandler} />
         </div>
     );
 };
